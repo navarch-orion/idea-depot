@@ -1,0 +1,29 @@
+{
+  "name": "idea-depot",
+  "version": "1.0.0",
+  "description": "Capture links from your phone, let your OpenClaw agent process them. iOS Shortcut → Express API → AI-powered summarization + tagging.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "openclaw",
+    "ai",
+    "productivity",
+    "link-capture",
+    "ios-shortcuts",
+    "express",
+    "sqlite"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^9.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.3"
+  }
+}

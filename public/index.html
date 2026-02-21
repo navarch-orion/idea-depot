@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💡 Idea Depot</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0f1117;
+      --surface: #1a1d27;
+      --surface2: #22263a;
+      --border: #2e3250;
+      --text: #e4e6f0;
+      --muted: #7b80a0;
+      --accent: #7c6ff7;
+      --gold: #f0c040;
+      --green: #4ade80;
+      --dim: #555b7a;
+      --red: #f87171;
+      --radius: 10px;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      padding: 0 0 60px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .header-right {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    select, input[type="text"] {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius);
+      padding: 6px 12px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    select:focus, input[type="text"]:focus { border-color: var(--accent); }
+
+    .count {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 80px 0;
+      font-size: 1rem;
+    }
+    .empty span { font-size: 2.5rem; display: block; margin-bottom: 12px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s;
+    }
+    .card:hover { border-color: var(--accent); }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-new      { background: rgba(240,192,64,0.15);  color: var(--gold);  border: 1px solid rgba(240,192,64,0.3); }
+    .badge-reviewed { background: rgba(74,222,128,0.12);  color: var(--green); border: 1px solid rgba(74,222,128,0.3); }
+    .badge-archived { background: rgba(85,91,122,0.2);    color: var(--dim);   border: 1px solid rgba(85,91,122,0.3); }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      flex: 1;
+      word-break: break-word;
+    }
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .card-title a:hover { color: var(--accent); }
+
+    .card-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .card-summary {
+      font-size: 0.875rem;
+      color: #c2c6e0;
+      line-height: 1.55;
+    }
+
+    .agent-take {
+      background: var(--surface2);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 10px 14px;
+      font-size: 0.8rem;
+      color: #b0b5d0;
+      line-height: 1.5;
+    }
+    .agent-take strong {
+      display: block;
+      color: var(--accent);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2px 10px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .tag:hover { border-color: var(--accent); color: var(--accent); }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    button {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    button:hover { border-color: var(--text); color: var(--text); }
+    button.danger:hover { border-color: var(--red); color: var(--red); }
+
+    .source-link {
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-decoration: none;
+      word-break: break-all;
+    }
+    .source-link:hover { text-decoration: underline; }
+
+    .loading {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 12px 16px; }
+      main { padding: 16px 12px; }
+      .card { padding: 14px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>💡 Idea Depot</h1>
+  <div class="header-right">
+    <select id="statusFilter">
+      <option value="">All statuses</option>
+      <option value="new">🟡 New</option>
+      <option value="reviewed">🟢 Reviewed</option>
+      <option value="archived">⬜ Archived</option>
+    </select>
+    <input type="text" id="tagFilter" placeholder="Filter by tag…" />
+    <span class="count" id="count"></span>
+  </div>
+</header>
+
+<main id="feed">
+  <div class="loading">Loading ideas…</div>
+</main>
+
+<script>
+  const API = '/ideas';
+  let allIdeas = [];
+
+  async function load() {
+    try {
+      const r = await fetch(API);
+      allIdeas = await r.json();
+      render();
+    } catch (e) {
+      document.getElementById('feed').innerHTML =
+        `<div class="empty"><span>⚠️</span>Could not reach server.<br/><small>${e.message}</small></div>`;
+    }
+  }
+
+  function render() {
+    const status = document.getElementById('statusFilter').value;
+    const tagQ   = document.getElementById('tagFilter').value.toLowerCase().trim();
+
+    let ideas = allIdeas;
+    if (status) ideas = ideas.filter(i => i.status === status);
+    if (tagQ)   ideas = ideas.filter(i => (i.tags || []).some(t => t.toLowerCase().includes(tagQ)));
+
+    document.getElementById('count').textContent =
+      `${ideas.length} idea${ideas.length !== 1 ? 's' : ''}`;
+
+    const feed = document.getElementById('feed');
+    if (!ideas.length) {
+      feed.innerHTML = `<div class="empty"><span>🌱</span>Nothing here yet.<br/><small>Share a link from iOS to get started.</small></div>`;
+      return;
+    }
+
+    feed.innerHTML = ideas.map(idea => card(idea)).join('');
+
+    // Wire up archive / delete buttons
+    feed.querySelectorAll('[data-archive]').forEach(btn => {
+      btn.addEventListener('click', () => archive(btn.dataset.archive));
+    });
+    feed.querySelectorAll('[data-delete]').forEach(btn => {
+      btn.addEventListener('click', () => del(btn.dataset.delete));
+    });
+    // Tag click → filter
+    feed.querySelectorAll('.tag[data-tag]').forEach(el => {
+      el.addEventListener('click', () => {
+        document.getElementById('tagFilter').value = el.dataset.tag;
+        render();
+      });
+    });
+  }
+
+  function card(idea) {
+    const tags = (idea.tags || []);
+    const date = idea.created_at
+      ? new Date(idea.created_at + 'Z').toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' })
+      : '';
+
+    const titleHtml = idea.url
+      ? `<a href="${esc(idea.url)}" target="_blank" rel="noopener">${esc(idea.title || idea.url)}</a>`
+      : esc(idea.title || 'Untitled');
+
+    const statusBadge = `<span class="badge badge-${esc(idea.status || 'new')}">${esc(idea.status || 'new')}</span>`;
+
+    const summaryHtml = idea.summary
+      ? `<div class="card-summary">${esc(idea.summary)}</div>` : '';
+
+    const agentHtml = idea.agent_take
+      ? `<div class="agent-take"><strong>Agent Take</strong>${esc(idea.agent_take)}</div>` : '';
+
+    const tagsHtml = tags.length
+      ? `<div class="tags">${tags.map(t => `<span class="tag" data-tag="${esc(t)}">#${esc(t)}</span>`).join('')}</div>` : '';
+
+    const sourceHtml = idea.url
+      ? `<a class="source-link" href="${esc(idea.url)}" target="_blank" rel="noopener">${esc(truncate(idea.url, 80))}</a>` : '';
+
+    return `
+    <div class="card" id="idea-${idea.id}">
+      <div class="card-header">
+        ${statusBadge}
+        <div class="card-title">${titleHtml}</div>
+      </div>
+      ${summaryHtml}
+      ${agentHtml}
+      ${tagsHtml}
+      <div class="card-meta">
+        ${sourceHtml}
+        <span>${date}</span>
+      </div>
+      <div class="card-actions">
+        ${idea.status !== 'archived'
+          ? `<button data-archive="${idea.id}">Archive</button>` : ''}
+        <button class="danger" data-delete="${idea.id}">Delete</button>
+      </div>
+    </div>`;
+  }
+
+  async function archive(id) {
+    await fetch(`${API}/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status: 'archived' })
+    });
+    await load();
+  }
+
+  async function del(id) {
+    if (!confirm('Delete this idea?')) return;
+    await fetch(`${API}/${id}`, { method: 'DELETE' });
+    await load();
+  }
+
+  function esc(str) {
+    return String(str ?? '')
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function truncate(str, n) {
+    return str.length > n ? str.slice(0, n) + '…' : str;
+  }
+
+  document.getElementById('statusFilter').addEventListener('change', render);
+  document.getElementById('tagFilter').addEventListener('input', render);
+
+  load();
+  // Auto-refresh every 2 minutes
+  setInterval(load, 120_000);
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+node_modules/
+
+# Database files (contain your personal data — don't commit)
+*.db
+*.db-shm
+*.db-wal
+
+# Environment config (contains your server IP, etc.)
+.env
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temp files from yt-dlp / whisper
+/tmp/
