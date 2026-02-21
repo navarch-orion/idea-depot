@@ -69,11 +69,9 @@ You need a **zero-friction capture layer** that gets out of your way, and an **a
 
 ## Screenshots
 
-> 📸 *Dashboard screenshot placeholder — add your own after setup*
+The dashboard is a dark-mode SPA that shows all your captured ideas with status filters, tag badges, and the agent's take on each link.
 
-| Dashboard (dark mode) | iOS Share Sheet |
-|---|---|
-| *(screenshot here)* | *(screenshot here)* |
+*Screenshots coming soon — the dashboard is vanilla HTML/CSS/JS in `public/index.html`, mobile-friendly, no build step required.*
 
 ---
 
@@ -97,7 +95,7 @@ You need a **zero-friction capture layer** that gets out of your way, and an **a
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/idea-depot.git
+git clone https://github.com/navarch-orion/idea-depot.git
 cd idea-depot
 npm install
 ```
